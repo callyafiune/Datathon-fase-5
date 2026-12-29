@@ -1,0 +1,10 @@
+# Use após preparar os pacotes Linux e o cache de dados conforme o guia de operação.
+services:
+  treino:
+    build:
+      network: none
+      args:
+        PIP_NO_INDEX: "1"
+    volumes:
+      - ./dados:/app/dados:ro
+    network_mode: none

@@ -1,0 +1,55 @@
+x-base: &base
+  image: copiloto-suporte:local
+  init: true
+
+services:
+  treino:
+    <<: *base
+    build:
+      context: .
+      args:
+        PIP_NO_INDEX: ${PIP_NO_INDEX:-0}
+    command: ["python", "-m", "copiloto.treino"]
+    healthcheck:
+      disable: true
+    volumes:
+      - dados:/app/dados
+      - artefatos:/app/artefatos
+      - registros:/app/mlruns
+      - relatorios:/app/relatorios
+
+  api:
+    <<: *base
+    pull_policy: never
+    command: ["uvicorn", "copiloto.api:app", "--host", "0.0.0.0", "--port", "8000", "--no-access-log"]
+    depends_on:
+      treino:
+        condition: service_completed_successfully
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      LLM_MODELO: ${LLM_MODELO:-gpt-4o-mini}
+    volumes:
+      - artefatos:/app/artefatos:ro
+
+  mlflow:
+    <<: *base
+    pull_policy: never
+    depends_on:
+      treino:
+        condition: service_completed_successfully
+    command: ["mlflow", "server", "--backend-store-uri", "sqlite:////app/artefatos/mlflow.db", "--host", "0.0.0.0", "--port", "5000", "--workers", "1"]
+    ports:
+      - "127.0.0.1:5000:5000"
+    volumes:
+      - artefatos:/app/artefatos
+      - registros:/app/mlruns
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:5000/health', timeout=3)"]
+
+volumes:
+  dados:
+  artefatos:
+  registros:
+  relatorios:

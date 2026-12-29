@@ -1,0 +1,7 @@
+**
+!requirements.txt
+!uv.lock
+!pacotes/.gitkeep
+!pacotes/*.whl
+!src/copiloto/*.py
+!manual/manual.pdf
