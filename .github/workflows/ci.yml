@@ -1,0 +1,59 @@
+name: Verificação do copiloto
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  qualidade:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      MLFLOW_DISABLE_TELEMETRY: "true"
+      DO_NOT_TRACK: "1"
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.11.6"
+      - name: Reproduzir as dependências
+        run: |
+          uv sync --frozen
+          uv lock --check
+          uv export --frozen --no-dev --no-emit-project --no-annotate --no-header | diff - requirements.txt
+      - name: Conferir o código e os testes sem credenciais
+        run: |
+          uv run --frozen ruff check .
+          uv run --frozen ruff format --check .
+          uv run --frozen pytest -q
+      - name: Treinar e reproduzir o monitoramento
+        run: |
+          uv run --frozen python -m copiloto.treino
+          uv run --frozen python -m copiloto.drift
+          uv run --frozen python -c "import json; r=json.load(open('relatorios/drift.json')); assert r['degradado']['drift'] and not r['controle']['drift']"
+      - name: Testar a imagem e a API sem acesso externo em execução
+        run: |
+          chmod 644 dados/talkex.parquet
+          docker compose config --quiet
+          docker run --rm -v "$PWD:/w" -w /w python:3.11.18-slim-bookworm pip download --require-hashes --only-binary=:all: -r requirements.txt -d pacotes
+          docker compose -f compose.yaml -f compose.sem-rede.yaml build treino
+          docker run -d --network none --name suporte -v "$PWD/dados:/app/dados:ro" copiloto-suporte:local
+          for i in $(seq 1 60); do
+            if docker exec suporte python -c "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/saude', timeout=3)" 2>/dev/null; then break; fi
+            if [ "$i" = 60 ]; then docker logs suporte; exit 1; fi
+            sleep 3
+          done
+          docker exec -i suporte python - < scripts/verificar_api.py || { docker logs suporte; exit 1; }
+      - name: Conferir os serviços do Compose e o experimento registrado
+        run: |
+          docker compose -f compose.yaml -f compose.sem-rede.yaml up -d --no-build
+          curl -fsS --retry-all-errors --retry 15 --retry-delay 3 --max-time 5 http://127.0.0.1:8000/saude
+          curl -fsS --retry-all-errors --retry 15 --retry-delay 3 --max-time 5 http://127.0.0.1:5000/health
+          uv run --frozen python scripts/verificar_api.py
+          uv run --frozen python -c "from mlflow import MlflowClient; c=MlflowClient('http://127.0.0.1:5000'); e=c.get_experiment_by_name('triagem-talkex'); assert c.search_runs([e.experiment_id])[0].data.metrics['f1_macro'] > 0"
+      - name: Encerrar os serviços de teste
+        if: always()
+        run: |
+          docker rm -f suporte || true
+          docker compose logs --tail 30
+          docker compose down
