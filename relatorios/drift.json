@@ -1,0 +1,80 @@
+{
+  "origem": {
+    "run_id": "0c54c8594e434fd09267b82a5e9784b0",
+    "sha256_modelo": "43fefc95f25d3a8d2c9316356b39fa78b23716b223e83902b73a9903859226b8",
+    "sha256_codigo": "859ea471fdd43ddc09e0dc979c92b4d3db5637e1fae843cdc07eb7e03f205159",
+    "sha256_talkex": "e73c3242f3ba04c7eca3edca7f2294b593ea8dafa80a3b8835f91587cb979ebe",
+    "revisao_talkex": "e5744b16cfbd90ec4bdccb61a03f8750fef39728",
+    "semente_particoes": 42
+  },
+  "n_referencia": 203,
+  "limite_caracteres": 20,
+  "textos_alterados": 203,
+  "metodo": "KS bilateral de duas amostras",
+  "limiar_p": 0.0125,
+  "limiar_fracao": 0.5,
+  "controle": {
+    "n": 203,
+    "drift": false,
+    "fracao_com_drift": 0.0,
+    "atributos": {
+      "caracteres": {
+        "media_referencia": 74.78817733990148,
+        "media_atual": 74.70935960591133,
+        "d_ks": 0.07881773399014778,
+        "p_valor": 0.5549554062568535,
+        "drift": false
+      },
+      "palavras": {
+        "media_referencia": 13.926108374384237,
+        "media_atual": 14.004926108374384,
+        "d_ks": 0.06403940886699508,
+        "p_valor": 0.8007629438649877,
+        "drift": false
+      }
+    }
+  },
+  "degradado": {
+    "n": 203,
+    "drift": true,
+    "fracao_com_drift": 1.0,
+    "atributos": {
+      "caracteres": {
+        "media_referencia": 74.78817733990148,
+        "media_atual": 19.82758620689655,
+        "d_ks": 0.9802955665024631,
+        "p_valor": 3.411130700961146e-112,
+        "drift": true
+      },
+      "palavras": {
+        "media_referencia": 13.926108374384237,
+        "media_atual": 4.226600985221675,
+        "d_ks": 0.9704433497536946,
+        "p_valor": 1.8329369708544623e-108,
+        "drift": true
+      }
+    }
+  },
+  "desempenho": {
+    "controle": {
+      "acuracia": 0.8916256157635468,
+      "f1_macro": 0.8920270106037128
+    },
+    "degradado": {
+      "acuracia": 0.6600985221674877,
+      "f1_macro": 0.6749086622599003
+    },
+    "diferenca": {
+      "acuracia": -0.23152709359605916,
+      "f1_macro": -0.2171183483438125
+    },
+    "acertos_perdidos": 52,
+    "acertos_ganhos": 5,
+    "ic95_diferenca_acuracia": [
+      -0.30049261083743845,
+      -0.16748768472906403
+    ],
+    "reamostragens": 10000,
+    "semente": 42
+  }
+}
