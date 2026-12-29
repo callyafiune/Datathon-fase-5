@@ -1,0 +1,228 @@
+{
+  "experimento": "triagem-talkex",
+  "run_id": "0c54c8594e434fd09267b82a5e9784b0",
+  "sha256_modelo": "43fefc95f25d3a8d2c9316356b39fa78b23716b223e83902b73a9903859226b8",
+  "parametros": {
+    "revisao_talkex": "e5744b16cfbd90ec4bdccb61a03f8750fef39728",
+    "sha256_talkex": "e73c3242f3ba04c7eca3edca7f2294b593ea8dafa80a3b8835f91587cb979ebe",
+    "semente": 42,
+    "python": "3.11.9",
+    "sklearn": "1.9.1",
+    "sha256_codigo": "859ea471fdd43ddc09e0dc979c92b4d3db5637e1fae843cdc07eb7e03f205159",
+    "sha256_uv_lock": "c8a6113e30fd28e6fa2480f6587a7878c1ca75f6def19194d281a7256f20d865",
+    "mlflow": "3.19.0",
+    "dobras": 5,
+    "limiar_similaridade": 0.8,
+    "classificador": "LogisticRegression",
+    "C": 5,
+    "max_iter": 500,
+    "ngram_range": [
+      1,
+      2
+    ],
+    "min_df": 2,
+    "sublinear_tf": true,
+    "termos_ignorados": "como da de do das dos ao aos"
+  },
+  "limpeza": {
+    "n_bruto": 2120,
+    "formato_invalido": 0,
+    "fala_vazia": 0,
+    "metadados_invalidos": 0,
+    "rotulos_conflitantes": 4,
+    "duplicatas": 87,
+    "n_final": 2029
+  },
+  "particoes": {
+    "treino": 1217,
+    "teste": 406,
+    "referencia": 203,
+    "controle": 203
+  },
+  "validacao_cruzada": {
+    "acuracia": {
+      "media": 0.8767455980570734,
+      "desvio_padrao": 0.01891295919635093
+    },
+    "f1_macro": {
+      "media": 0.8773411168306936,
+      "desvio_padrao": 0.018118442128740142
+    }
+  },
+  "similaridade": {
+    "limiar": 0.8,
+    "mediana_maximos": 0.51784192479188,
+    "maior_cosseno": 0.970818927639575,
+    "abaixo": {
+      "n": 358,
+      "acuracia": 0.8770949720670391,
+      "f1_macro": 0.8789615438483287
+    },
+    "iguais_ou_acima": {
+      "n": 48,
+      "acuracia": 0.9375,
+      "f1_macro": 0.9300595238095237
+    }
+  },
+  "por_origem": {
+    "original": {
+      "n": 115,
+      "acuracia": 0.8260869565217391,
+      "f1_macro": 0.8327768914514604
+    },
+    "sintetica": {
+      "n": 291,
+      "acuracia": 0.9072164948453608,
+      "f1_macro": 0.9068311025441136
+    }
+  },
+  "acuracia": 0.8842364532019704,
+  "f1_macro": 0.8848346800693037,
+  "baseline": {
+    "classe_majoritaria": "elogio",
+    "acuracia": 0.12807881773399016,
+    "f1_macro": 0.028384279475982533
+  },
+  "classes": [
+    "cancelamento",
+    "compra",
+    "duvida_produto",
+    "duvida_servico",
+    "elogio",
+    "reclamacao",
+    "saudacao",
+    "suporte_tecnico"
+  ],
+  "por_classe": {
+    "cancelamento": {
+      "precisao": 1.0,
+      "revocacao": 0.9591836734693877,
+      "f1": 0.9791666666666666,
+      "suporte": 49
+    },
+    "compra": {
+      "precisao": 0.8627450980392157,
+      "revocacao": 0.8461538461538461,
+      "f1": 0.8543689320388349,
+      "suporte": 52
+    },
+    "duvida_produto": {
+      "precisao": 0.8775510204081632,
+      "revocacao": 0.8269230769230769,
+      "f1": 0.8514851485148515,
+      "suporte": 52
+    },
+    "duvida_servico": {
+      "precisao": 0.9183673469387755,
+      "revocacao": 0.8653846153846154,
+      "f1": 0.8910891089108911,
+      "suporte": 52
+    },
+    "elogio": {
+      "precisao": 0.847457627118644,
+      "revocacao": 0.9615384615384616,
+      "f1": 0.9009009009009009,
+      "suporte": 52
+    },
+    "reclamacao": {
+      "precisao": 0.8367346938775511,
+      "revocacao": 0.7884615384615384,
+      "f1": 0.8118811881188119,
+      "suporte": 52
+    },
+    "saudacao": {
+      "precisao": 0.9090909090909091,
+      "revocacao": 0.8888888888888888,
+      "f1": 0.898876404494382,
+      "suporte": 45
+    },
+    "suporte_tecnico": {
+      "precisao": 0.8448275862068966,
+      "revocacao": 0.9423076923076923,
+      "f1": 0.8909090909090909,
+      "suporte": 52
+    }
+  },
+  "matriz_confusao": [
+    [
+      47,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      44,
+      0,
+      1,
+      2,
+      3,
+      2,
+      0
+    ],
+    [
+      0,
+      4,
+      43,
+      3,
+      0,
+      0,
+      1,
+      1
+    ],
+    [
+      0,
+      0,
+      5,
+      45,
+      2,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      0,
+      50,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      4,
+      41,
+      1,
+      6
+    ],
+    [
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      40,
+      2
+    ],
+    [
+      0,
+      1,
+      0,
+      0,
+      0,
+      2,
+      0,
+      49
+    ]
+  ]
+}
